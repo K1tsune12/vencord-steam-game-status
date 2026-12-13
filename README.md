@@ -10,6 +10,7 @@ Discord already shows **Playing Forza Horizon 6** when it detects the game. Stea
 - It reads the text Steam already shows in your friends list, in Steam's language. Nothing touches the game.
 - Discord shows a single activity: the plugin's activity uses the id of the game Discord detected, so it takes the place of Discord's own entry instead of appearing next to it.
 - When the game sends no status, or Steam is closed, Discord's own **Playing ...** entry is left as it is.
+- Steam reports the game your account is playing on any device, so the plugin only acts when Discord detects that game running on this computer. Playing on a Steam Deck while the PC is idle adds nothing on the PC.
 - It only asks Steam while Discord detects a running game, every 15 seconds by default (10 to 60 in the plugin settings).
 
 It works on Windows and Linux, with the Discord desktop app or Vesktop running on the same computer as Steam.
