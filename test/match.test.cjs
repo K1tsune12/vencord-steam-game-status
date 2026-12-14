@@ -17,3 +17,15 @@ assert.equal(pickGame([{ id: "5", name: "Forza Horizon 6" }, { id: "6", name: "F
 assert.equal(pickGame([fh6], ""), undefined);
 assert.equal(normalizeTitle("Ōkami HD"), "okamihd");
 console.log("match.ts: OK");
+
+const { shownElsewhere } = ctx.exports;
+const fh = "1445163122284429375";
+const deck = { activities: [{ type: 4 }, { type: 0, application_id: fh }] };
+const pc = { activities: [{ type: 4 }] };
+assert.equal(shownElsewhere({ all: deck, deck1: deck, pc1: pc }, "pc1", fh), true, "the Deck already shows the game");
+assert.equal(shownElsewhere({ all: deck, pc1: deck }, "pc1", fh), false, "only this client and the merged view show it");
+assert.equal(shownElsewhere({ all: pc, deck1: pc, pc1: pc }, "pc1", fh), false, "nobody shows it");
+assert.equal(shownElsewhere({ deck1: { activities: [{ type: 2, application_id: fh }] } }, "pc1", fh), false, "only Playing counts");
+assert.equal(shownElsewhere({ deck1: { activities: [{ type: 0, application_id: "1" }] } }, "pc1", fh), false, "another game");
+assert.equal(shownElsewhere(undefined, "pc1", fh), false);
+console.log("shownElsewhere: OK");

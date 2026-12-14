@@ -31,3 +31,18 @@ export function pickGame<T extends DetectedGame>(games: T[], steamName: string):
     });
     return loose.length === 1 ? loose[0] : undefined;
 }
+
+interface SessionLike {
+    activities?: { type?: number; application_id?: string; }[];
+}
+
+// True when another of the user's Discord sessions (a Steam Deck running
+// Steamcord, for example) already shows a "Playing" activity for this game.
+// "all" is Discord's merged view and mine is this client; both are skipped.
+export function shownElsewhere(sessions: Record<string, SessionLike>, mine: string | undefined, applicationId: string): boolean {
+    for (const [id, session] of Object.entries(sessions ?? {})) {
+        if (id === "all" || id === mine) continue;
+        if (session?.activities?.some(a => a?.type === 0 && a.application_id === applicationId)) return true;
+    }
+    return false;
+}
